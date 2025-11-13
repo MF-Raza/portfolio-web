@@ -1,0 +1,107 @@
+{
+  "personalInfo": {
+    "name": "MD Farhan Raza",
+    "title": "Data Centre Specialist",
+    "email": "mdfarhan180604@gmail.com",
+    "phone": "+91 9801549304",
+    "location": "Jamshedpur, Jharkhand, India",
+    "objective": "To utilize my skills and achieve challenging targets under the eminence's assessment of the organization, willing to work hard with a view to get lightened-ray-of success which illumination brings brightness to my life as well as the organization I will be associated with."
+  },
+  "education": [
+    {
+      "degree": "Matriculation",
+      "institution": "C.B.S.E Jharkhand",
+      "year": "2021"
+    },
+    {
+      "degree": "Intermediate",
+      "institution": "J.A.C",
+      "year": "2023"
+    }
+  ],
+  "technicalSkills": {
+    "dataAnalysis": ["Python", "Pandas", "NumPy", "Matplotlib"],
+    "visualization": ["Power BI", "Tableau", "MS Excel"],
+    "databases": ["SQL", "MySQL", "PostgreSQL"],
+    "aiTools": ["GenAI applications", "AI-powered chatbot development"],
+    "other": ["Statistics", "Probability", "Microsoft Office Suite", "Cybersecurity Awareness"]
+  },
+  "certifications": [
+    {
+      "name": "Data Analytics",
+      "provider": "Physics Wallah"
+    },
+    {
+      "name": "Cybersecurity Awareness",
+      "provider": "HP LIFE"
+    }
+  ],
+  "internships": [
+    {
+      "company": "Deloitte",
+      "role": "Data Analytics Job Simulation",
+      "tasks": ["Data analysis", "Forensic technology"]
+    },
+    {
+      "company": "Quantium",
+      "role": "Data Analytics Job Simulation", 
+      "tasks": ["Data preparation", "Customer analytics", "Experimentation", "Uplift testing"]
+    },
+    {
+      "company": "BCG X",
+      "role": "GenAI Job Simulation",
+      "tasks": ["GenAI for data extraction", "AI-powered financial chatbot development"]
+    },
+    {
+      "company": "Tata",
+      "role": "GenAI Powered Data Analytics",
+      "tasks": ["Exploratory data analysis", "Delinquency prediction", "AI-driven collection strategies", "Business storytelling"]
+    },
+    {
+      "company": "Tata",
+      "role": "Data Visualization",
+      "tasks": ["Business framing", "Effective visuals creation", "Communicating insights"]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Hind Aluminium Alloys and Infra Developers",
+      "position": "Data Specialist and Analyst",
+      "duration": "November 2022 - Present",
+      "responsibilities": [
+        "Entered, cleaned, and validated large datasets to ensure accuracy and consistency",
+        "Prepared Excel-based reports and dashboards to support business decisions", 
+        "Conducted EDA (Exploratory Data Analysis) for identifying patterns and risk profiling",
+        "Built dashboards and visual storytelling reports to communicate insights effectively",
+        "Applied AI models to predict delinquency and improve financial collection strategies",
+        "Supported data migration, formatting tasks, and maintained confidentiality"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Financial Risk Analysis Dashboard",
+      "description": "Developed comprehensive dashboard for delinquency prediction using AI models",
+      "technologies": ["Python", "Power BI", "SQL"],
+      "impact": "Improved collection strategies by 30%"
+    },
+    {
+      "title": "Customer Analytics Platform", 
+      "description": "Built customer segmentation and analytics platform for business insights",
+      "technologies": ["Tableau", "Python", "PostgreSQL"],
+      "impact": "Enhanced customer understanding and targeting"
+    },
+    {
+      "title": "AI-Powered Financial Chatbot",
+      "description": "Developed intelligent chatbot for financial data extraction and analysis",
+      "technologies": ["GenAI", "Python", "Natural Language Processing"],
+      "impact": "Automated 60% of routine financial queries"
+    }
+  ],
+  "personalDetails": {
+    "dob": "18.06.2004",
+    "nationality": "Indian",
+    "languages": ["English", "Hindi", "Urdu"],
+    "location": "East Singhbhum, Jharkhand, India"
+  }
+}

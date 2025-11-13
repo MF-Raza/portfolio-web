@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - MD Farhan Raza</title>
+    <meta name="description" content="Explore data analytics projects by MD Farhan Raza featuring Python, Power BI, SQL, and AI applications">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #1a2332;
+            --secondary: #c17b5a;
+            --accent: #8fa68e;
+            --neutral: #f8f9fa;
+            --text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--text);
+        }
+        
+        .display-font { font-family: 'Playfair Display', serif; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        .poppins-font { font-family: 'Poppins', sans-serif; }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal-text.animate {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="display-font text-2xl font-bold text-gray-800">
+                    <a href="index.html">MD Farhan Raza</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-gray-900">Home</a>
+                    <a href="projects.html" class="nav-link text-gray-700 hover:text-gray-900 font-semibold">Projects</a>
+                    <a href="about.html" class="nav-link text-gray-700 hover:text-gray-900">About</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-gray-900">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-blue-50 to-purple-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h1 class="display-font text-5xl md:text-6xl font-bold mb-6 reveal-text">Data Projects</h1>
+                <p class="text-xl text-gray-600 reveal-text">Comprehensive showcase of data analytics solutions and AI applications</p>
+            </div>
+            
+            <!-- Project Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="filter-btn active bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold" data-filter="dashboard">
+                    Dashboards
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold" data-filter="ai">
+                    AI & ML
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold" data-filter="analytics">
+                    Analytics
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold" data-filter="visualization">
+                    Visualization
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- Financial Risk Analysis Dashboard -->
+                <div class="project-card shadow-lg" data-category="dashboard analytics">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Financial Risk Analysis Dashboard</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive dashboard for delinquency prediction using AI models. Implemented advanced risk scoring algorithms and real-time monitoring capabilities to improve collection strategies and reduce financial risk exposure.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Real-time risk scoring algorithms</li>
+                                <li>• Predictive delinquency models</li>
+                                <li>• Automated collection strategy optimization</li>
+                                <li>• Interactive drill-down capabilities</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">Impact: 30% improvement in collection efficiency</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                View Demo
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Analytics Platform -->
+                <div class="project-card shadow-lg" data-category="analytics visualization">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Customer Analytics Platform</h3>
+                        <p class="text-gray-600 mb-4">Built comprehensive customer segmentation and analytics platform for enhanced business insights. Developed clustering algorithms and behavioral analysis tools to improve customer understanding and targeting strategies.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Advanced customer segmentation</li>
+                                <li>• Behavioral pattern analysis</li>
+                                <li>• Lifetime value prediction</li>
+                                <li>• Churn risk assessment</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">K-means</span>
+                            <span class="tech-tag">RFM Analysis</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">Enhanced customer targeting and retention</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                View Demo
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI-Powered Financial Chatbot -->
+                <div class="project-card shadow-lg" data-category="ai dashboard">
+                    <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">AI-Powered Financial Chatbot</h3>
+                        <p class="text-gray-600 mb-4">Developed intelligent chatbot for financial data extraction and analysis using natural language processing. Automated 60% of routine financial queries and improved response time significantly.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Natural language query processing</li>
+                                <li>• Real-time financial data extraction</li>
+                                <li>• Intelligent response generation</li>
+                                <li>• Multi-turn conversation support</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">GenAI</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Flask</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">60% automation of routine queries</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Try Chatbot
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Performance Analytics -->
+                <div class="project-card shadow-lg" data-category="analytics visualization">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Sales Performance Analytics</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive sales analytics platform providing real-time insights into sales performance, trend analysis, and predictive forecasting. Enabled data-driven decision making for sales strategy optimization.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Real-time performance tracking</li>
+                                <li>• Predictive sales forecasting</li>
+                                <li>• Territory performance analysis</li>
+                                <li>• Commission calculation automation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">SQL Server</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Time Series</span>
+                            <span class="tech-tag">DAX</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">25% improvement in sales accuracy</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                View Demo
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supply Chain Optimization -->
+                <div class="project-card shadow-lg" data-category="analytics ai">
+                    <div class="h-48 bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Supply Chain Optimization</h3>
+                        <p class="text-gray-600 mb-4">Advanced supply chain analytics solution using machine learning for demand forecasting, inventory optimization, and logistics planning. Reduced operational costs while improving service levels.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Demand forecasting algorithms</li>
+                                <li>• Inventory optimization models</li>
+                                <li>• Route optimization planning</li>
+                                <li>• Supplier performance analytics</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">R</span>
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">Linear Programming</span>
+                            <span class="tech-tag">ML Algorithms</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">20% reduction in operational costs</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                View Demo
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Healthcare Data Analytics -->
+                <div class="project-card shadow-lg" data-category="dashboard visualization">
+                    <div class="h-48 bg-gradient-to-br from-teal-500 to-green-600 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Healthcare Data Analytics</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive healthcare analytics platform for patient outcome prediction, resource optimization, and clinical decision support. Improved patient care quality and operational efficiency.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold mb-2">Key Features:</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• Patient outcome prediction models</li>
+                                <li>• Resource utilization optimization</li>
+                                <li>• Clinical pathway analysis</li>
+                                <li>• Real-time monitoring dashboard</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">Healthcare ML</span>
+                            <span class="tech-tag">Predictive Modeling</span>
+                            <span class="tech-tag">Clinical Data</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-sm text-gray-500">15% improvement in patient outcomes</div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button class="bg-teal-500 hover:bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                View Demo
+                            </button>
+                            <button class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300">
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gray-800 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="display-font text-4xl font-bold mb-6">Interested in Collaborating?</h2>
+            <p class="text-xl text-gray-300 mb-8">Let's discuss how data analytics can transform your business</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    Get In Touch
+                </a>
+                <a href="about.html" class="border-2 border-white text-white hover:bg-white hover:text-gray-800 px-8 py-3 rounded-lg font-semibold transition-all duration-300">
+                    Learn More About Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-gray-400">© 2024 MD Farhan Raza. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Project filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            // Filter functionality
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-gray-800', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    });
+                    
+                    button.classList.add('active', 'bg-gray-800', 'text-white');
+                    button.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        const categories = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || categories.includes(filter)) {
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.8, 1],
+                                duration: 500,
+                                easing: 'easeOutQuart'
+                            });
+                            card.style.display = 'block';
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: [1, 0],
+                                scale: [1, 0.8],
+                                duration: 300,
+                                easing: 'easeInQuart',
+                                complete: () => {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+            
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-text').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    alert('Mobile menu functionality would be implemented here');
+                });
+            }
+            
+            // Demo button functionality
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('View Demo') || button.textContent.includes('Try Chatbot')) {
+                    button.addEventListener('click', () => {
+                        alert('Demo functionality would be implemented here');
+                    });
+                }
+                
+                if (button.textContent.includes('Case Study')) {
+                    button.addEventListener('click', () => {
+                        alert('Case study functionality would be implemented here');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
